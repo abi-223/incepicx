@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Certificate of Completion</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #e8f0ff;
+            font-family: "Poppins", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .certificate {
+            width: 900px;
+            background: #ffffff;
+            padding: 50px;
+            border: 15px solid #3a4764;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+            text-align: center;
+        }
+
+        .border-inner {
+            border: 3px solid #3a4764;
+            padding: 30px;
+            height: 100%;
+        }
+
+        .logo {
+            width: 120px;
+            margin-bottom: 20px;
+        }
+
+        .title {
+            font-size: 35px;
+            font-weight: 700;
+            color: #333;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .student-name {
+            font-size: 40px;
+            margin: 20px 0;
+            font-family: "Georgia", cursive;
+            font-weight: bold;
+        }
+
+        .course-name {
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .message {
+            font-size: 17px;
+            margin-top: 15px;
+            color: #555;
+        }
+
+        .info-box {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 50px;
+        }
+
+        .signature img {
+            width: 150px;
+        }
+
+        .footer-label {
+            font-weight: bold;
+        }
+
+        .footer-text {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .badge {
+            margin: 20px auto;
+            width: 150px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="certificate">
+    <div class="border-inner">
+
+        <img src="/static/images/company-logo.png" alt="Logo" class="logo">
+
+        <div class="title">CERTIFICATE OF COMPLETION</div>
+
+        <div class="subtitle">This is to certify that</div>
+
+        <div class="student-name">{{ student_name }}</div>
+
+        <div class="subtitle">has successfully completed the</div>
+        <div class="course-name">{{ course_name }}</div>
+
+        <div class="message">
+            {{ student_name }} has shown excellent performance, demonstrated strong understanding of key concepts, 
+            and completed all required assessments with dedication.
+        </div>
+
+        <img src="/static/images/award-badge.png" class="badge">
+
+        <div class="info-box">
+            <div>
+                <div class="footer-label">Certificate ID</div>
+                <div class="footer-text">{{ certificate_id }}</div>
+            </div>
+
+            <div class="signature">
+                <img src="/static/images/signature.png" alt="CEO Signature">
+                <div class="footer-label">CEO</div>
+                <div class="footer-text">{{ company_name }}</div>
+            </div>
+
+            <div>
+                <div class="footer-label">Awarded on</div>
+                <div class="footer-text">{{ awarded_on }}</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Incepicx EduTech</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #dceeff, #ffffff);
+      margin: 0;
+      padding: 0;
+    }
+
+    .dashboard {
+      width: 80%;
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #0078d7;
+    }
+
+    .student-info {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .student-info h3 {
+      margin: 10px 0;
+      color: #333;
+    }
+
+    .course-card {
+      background: #f8faff;
+      border: 1px solid #d6e4f0;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .course-title {
+      font-size: 18px;
+      color: #0078d7;
+      font-weight: bold;
+    }
+
+    .progress-bar {
+      width: 100%;
+      background: #e4e4e4;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+
+    .progress {
+      width: 60%; /* You can update this dynamically */
+      background: #00a86b;
+      height: 12px;
+      border-radius: 10px;
+    }
+
+    button {
+      background-color: #0078d7;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard">
+    <h2>🎓 Student Dashboard</h2>
+
+    <div class="student-info">
+      <h3 id="studentName">Welcome, <span>Abi Malini</span></h3>
+      <p>Track your learning progress and certifications here.</p>
+    </div>
+
+    <div class="course-card">
+      <div class="course-title">AI & Machine Learning</div>
+      <p>Progress:</p>
+      <div class="progress-bar">
+        <div class="progress" style="width: 70%;"></div>
+      </div>
+      <p>✅ 70% completed</p>
+      <button onclick="downloadCertificate('AI & Machine Learning')">Download Certificate</button>
+    </div>
+
+    <div class="course-card">
+      <div class="course-title">Python Development</div>
+      <p>Progress:</p>
+      <div class="progress-bar">
+        <div class="progress" style="width: 40%; background: #ffb400;"></div>
+      </div>
+      <p>⏳ 40% completed</p>
+      <button disabled>Certificate Locked</button>
+    </div>
+
+    <div class="footer">© 2025 Incepicx EduTech Services</div>
+  </div>
+
+  <script>
+    function downloadCertificate(courseName) {
+      alert("🎉 Certificate for " + courseName + " downloaded successfully!");
+      // You can later link this to actual PDF certificate download
+    }
+  </script>
+
+</body>
+</html>

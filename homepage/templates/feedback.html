@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback & Review System | Incepicx</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #2b2b2b;
+    }
+
+    .stars {
+      display: flex;
+      justify-content: center;
+      margin: 15px 0;
+    }
+
+    .star {
+      font-size: 2em;
+      color: #ccc;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .star.active {
+      color: gold;
+    }
+
+    textarea {
+      width: 100%;
+      height: 100px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      resize: none;
+      font-size: 16px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      background: #007bff;
+      color: white;
+      font-size: 18px;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .reviews {
+      margin-top: 30px;
+    }
+
+    .review {
+      background: #f9f9f9;
+      border-left: 5px solid #007bff;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .review strong {
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Share Your Feedback 💬</h2>
+
+    <div class="stars" id="stars">
+      <span class="star" data-value="1">&#9733;</span>
+      <span class="star" data-value="2">&#9733;</span>
+      <span class="star" data-value="3">&#9733;</span>
+      <span class="star" data-value="4">&#9733;</span>
+      <span class="star" data-value="5">&#9733;</span>
+    </div>
+
+    <textarea id="feedbackText" placeholder="Write your feedback..."></textarea>
+    <button id="submitBtn">Submit Feedback</button>
+
+    <div class="reviews" id="reviews">
+      <h3>Recent Feedback:</h3>
+    </div>
+  </div>
+
+  <script>
+    const stars = document.querySelectorAll('.star');
+    const feedbackText = document.getElementById('feedbackText');
+    const reviews = document.getElementById('reviews');
+    const submitBtn = document.getElementById('submitBtn');
+    let selectedRating = 0;
+
+    // Load reviews from Local Storage when page loads
+    window.onload = function() {
+      const savedReviews = JSON.parse(localStorage.getItem('reviews')) || [];
+      savedReviews.forEach(r => displayReview(r.rating, r.text));
+    };
+
+    // Star rating selection
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        selectedRating = star.getAttribute('data-value');
+        stars.forEach(s => s.classList.remove('active'));
+        star.classList.add('active');
+        for (let i = 0; i < selectedRating; i++) {
+          stars[i].classList.add('active');
+        }
+      });
+    });
+
+    // Submit feedback
+    submitBtn.addEventListener('click', () => {
+      const text = feedbackText.value.trim();
+      if (selectedRating === 0 || text === "") {
+        alert("Please select a rating and write feedback!");
+        return;
+      }
+
+      // Save to local storage
+      const newReview = { rating: selectedRating, text };
+      const savedReviews = JSON.parse(localStorage.getItem('reviews')) || [];
+      savedReviews.push(newReview);
+      localStorage.setItem('reviews', JSON.stringify(savedReviews));
+
+      // Display on page
+      displayReview(selectedRating, text);
+
+      // Reset form
+      feedbackText.value = "";
+      stars.forEach(s => s.classList.remove('active'));
+      selectedRating = 0;
+    });
+
+    // Function to display a review on the page
+    function displayReview(rating, text) {
+      const reviewDiv = document.createElement('div');
+      reviewDiv.classList.add('review');
+      reviewDiv.innerHTML = `
+        <strong>Rating:</strong> ${'⭐'.repeat(rating)}<br>
+        <p>${text}</p>
+      `;
+      reviews.appendChild(reviewDiv);
+    }
+  </script>
+</body>
+</html>

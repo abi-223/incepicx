@@ -1,0 +1,322 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incepicx JM EduTech Services</title>
+  <style>
+    /* General Styles */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+
+    /* Header Section */
+    header {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px;
+      background-color: #333;
+      color: white;
+    }
+
+    header .logo img {
+      
+        position: absolute;
+        top: -2px;
+        left: -3px;
+        width: 130px; /* Adjust as needed */
+        height: auto;
+    
+    
+    }
+
+    header .header-links button {
+      margin-left: 10px;
+      padding: 20px;
+      background-color: #444;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    header .header-links button:hover {
+      background-color: #555;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background-color: #222;
+      padding: 10px 0;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      margin: 0;
+      padding: 10px 0;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      color: #ff6600;
+    }
+
+    /* Welcome Section */
+    .welcome-message {
+      text-align: center;
+      padding: 40px;
+      background-color: #ddd;
+    }
+
+    /* Technical Photos Section */
+    .technical-photos {
+      text-align: center;
+      padding: 40px;
+      background-color: #f9f9f9;
+    }
+
+    .technical-photos img {
+      width: 200px;
+      margin: 10px;
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+
+    .technical-photos img:hover {
+      transform: scale(1.1);
+    }
+
+    /* Main Content Section */
+    .main-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      padding: 20px;
+    }
+
+    .content-box {
+      background-color: white;
+      margin: 10px;
+      padding: 20px;
+      text-align: center;
+      width: 250px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .content-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .content-box a {
+      display: block;
+      margin-top: 10px;
+      color: #0073e6;
+      text-decoration: none;
+    }
+
+    .content-box a:hover {
+      text-decoration: underline;
+    }
+
+    /* Reach Us Section */
+    .reach-us {
+      background-color: #333;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .reach-us ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .reach-us ul li {
+      margin-bottom: 10px;
+    }
+
+    .reach-us a {
+      color: #ff6600;
+    }
+
+    /* Disclaimer Section */
+    .disclaimer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+
+    /* Footer Section */
+    footer {
+      background-color: #333;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    footer .social-links a {
+      margin: 0 10px;
+      color: white;
+      text-decoration: none;
+    }
+
+    footer .social-links a:hover {
+      color: #ff6600;
+    }
+
+    footer .policy-links a {
+      margin: 0 10px;
+      color: white;
+      text-decoration: none;
+    }
+
+    footer .policy-links a:hover {
+      color: #ff6600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="logo">
+      <img src="  {% static 'images/logo.png' %}" alt="Innovate Learn Lead" >
+    </div>
+    <div class="header-links">
+      <button id= "chatBtn"><a href="{% url 'letschat' %}">Letschat</a></button>
+      <button>View Account</button>
+      <button>Search</button>
+      <button>Settings</button>
+    </div>
+  </header>
+
+
+
+  <!-- Navigation Section -->
+  <nav>
+    <ul>
+      <li><a href="{% url 'aboutus' %}">About Us</a></li>
+      <li><a href="{% url 'courses' %}">Our Course</a></li>
+      <li><a href="{% url 'registercourse' %}">Course Enrollment</a></li>
+      <li><a href="{% url 'newsroom' %}">News room</a></li>
+      <!-- <li><a href="{% url 'trainedcolleges' %}">Trained Colleges</a></li> -->
+      <li><a href="{% url 'feedback' %}">Feedback & Review</a></li>
+      <li><a href="{% url 'studentdashboard' %}">Student dashboard</a></li>
+    </ul>
+  </nav>
+
+  <!-- Welcome Section -->
+  <section class="welcome-message">
+    <h2> Welcome to Incepicx ! Where Innovation Meets Excellence!</h2>
+    <p>At Incepicx, we don’t just create we redefine possibilities. With a passion for innovation, collaboration, and cutting-edge solutions, we are here to turn ideas into impact. Whether you're joining us as a partner, client, or visionary thinker, you’re now part of a journey where creativity knows no limits.</p>
+  </section>
+  
+
+  
+
+  <!-- Main Content Section -->
+  <section class="main-content">
+    <div class="content-box">
+      <h3>Training</h3>
+      <img src=" {% static 'images/training.jpg' %}" alt="Training">
+      <a href="#">Learn More</a>
+    </div>
+    <div class="content-box">
+      <h3>Internship</h3>
+      <img src="  {% static 'images/internship.jpg' %}" alt="Internship">
+      <a href="#">Learn More</a>
+    </div>
+    <div class="content-box">
+      <h3>Industrial Certification</h3>
+      <img src="  {% static 'images/certificate.jpg' %}" alt="Certificate">
+      <a href="#">Learn More</a>
+    </div>
+    <div class="content-box">
+      <h3>No Age Limit</h3>
+      <img src="  {% static 'images/age_limit.jpg' %}" alt="No Age Limit">
+      <a href="#">Learn More</a>
+    </div>
+    <div class="content-box">
+      <h3>Mode of Study</h3>
+      <img src="  {% static 'images/mode_of_study.jpg' %}" alt="Mode of Study">
+      <a href="#">Learn More</a>
+    </div>
+    <div class="content-box">
+      <h3>Seminars</h3>
+      <img src="  {% static 'images/seminar.jpg' %}" alt="Seminars">
+      <a href="#">Learn More</a>
+    </div>
+    <div class="content-box">
+      <h3>Programming Courses</h3>
+      <img src="  {% static 'images/courses.jpg' %}" alt="Programming Courses">
+      <a href="#">Learn More</a>
+    </div>
+    <div class="content-box">
+      <h3>Workshops</h3>
+      <img src="  {% static 'images/workshop.jpg' %}" alt="Workshop">
+      <a href="#">Learn More</a>
+    </div>
+  </section>
+
+  <!-- Reach Us Section -->
+  <section class="reach-us">
+    <h3>Reach Us</h3>
+    <ul>
+      <li>Email: <a href="mailto:jm.techservices024@gmail.com">jm.techservices024@gmail.com</a></li>
+      <li>Phone: <a href="tel:+919566576113">+91 9566576113</a></li>
+      <li>Location: Kelamangalam, Hosur, Krishnagiri, Tamilnadu - 635 113. </li>
+    </ul>
+  </section>
+
+  
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="social-links">
+        <a href="https://www.youtube.com/@JMtechservices" target="_blank"><img src="  {% static 'images/youtube-removebg-preview.png' %}" alt="youtube" style="width: 45px; height: auto;"></a>
+        <a href="https://www.instagram.com/jm_techservices_official" target="_blank"><img src="  {% static 'images/instagram-removebg-preview.png' %}" alt="instagram" style="width: 46px; height:46px;"></a>
+        <a href="https://www.linkedin.com/company/jm-techservices"  target="_blank"><img src="  {% static 'images/linkedin-removebg-preview.png' %}" alt="linkedin" style="width: 45px; height: auto;"></a>
+        <a href="https://whatsapp.com/channel/0029VaoeEiVLCoWyWWolG607" target="_blank"><img src="  {% static 'images/whatsapp-removebg-preview.png' %}" alt="whatsapp" style="width: 45px; height: auto;"></a>
+      </div>
+
+        
+    <div class="policy-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms and Conditions</a>
+      <p>©copyright : IncepicX JM EduTech Services (OPC) Pvt. Ltd.</p>
+    </div>
+  </footer>
+
+  <!-- Disclaimer Section -->
+  <section class="disclaimer">
+    <p>Disclaimer: Incepicx provides information and services for general purposes only. We do not guarantee accuracy or liability for any use of our content. Engage at your own discretion.</p>
+  </section>
+
+  <script>
+    // Chat Button Interactivity
+    document.getElementById('chatBtn').addEventListener('click', function() {
+      alert('Chat feature coming soon!');
+    });
+  </script>
+
+</body>
+</html>

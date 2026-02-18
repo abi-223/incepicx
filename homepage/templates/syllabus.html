@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Syllabus Page</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h2 {
+            margin-top: 30px;
+            color: #333;
+        }
+
+        /* PDF preview box */
+        .pdf-box {
+            width: 100%;
+            height: 450px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+            position: relative;
+        }
+
+        .pdf-protected {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #000000aa;
+            color: #fff;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 5px;
+        }
+
+        /* Study material grid */
+        .study-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .img-box {
+            width: 100%;
+            height: 180px;
+            border-radius: 8px;
+            background: #ddd;
+            overflow: hidden;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Syllabus preview -->
+    <h2>📄 Syllabus Preview</h2>
+
+    <div class="pdf-box">
+        <div class="pdf-protected">PDF is Protected — Download Disabled</div>
+
+        <!-- PDF embedding -->
+        <iframe src="your-syllabus.pdf#toolbar=0" width="100%" height="100%"></iframe>
+    </div>
+
+    <!-- Study Material Section -->
+    <h2>📚 Study Material (Images)</h2>
+
+    <div class="study-grid">
+        <div class="img-box">
+            <img src="study1.jpg" />
+        </div>
+
+        <div class="img-box">
+            <img src="study2.jpg" />
+        </div>
+
+        <div class="img-box">
+            <img src="study3.jpg" />
+        </div>
+
+        <!-- Add more images as needed -->
+    </div>
+
+</div>
+
+</body>
+</html>
+

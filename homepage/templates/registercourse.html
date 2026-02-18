@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Course Enrollment - Incepicx EduTech</title>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg,#dceeff,#ffffff); margin:0; padding:0; }
+    .container { width:400px; margin:70px auto; background:#fff; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.2); padding:30px; }
+    h2 { text-align:center; color:#0078d7; margin-bottom:20px; }
+    label { font-weight:600; display:block; margin-top:10px; }
+    input, select { width:100%; padding:10px; margin-top:5px; border:1px solid #ccc; border-radius:6px; }
+    button { width:100%; background-color:#0078d7; color:white; border:none; padding:12px; margin-top:20px; border-radius:8px; font-size:16px; cursor:pointer; transition:0.3s; }
+    button:hover { background-color:#005fa3; }
+    .footer { text-align:center; margin-top:20px; color:#555; font-size:14px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Course Enrollment Form</h2>
+    <form id="enrollForm" novalidate>
+      <label>Full Name:</label>
+      <input type="text" id="name" required>
+
+      <label>Email:</label>
+      <input type="email" id="email" required>
+
+      <label>Phone Number:</label>
+      <input type="tel" id="phone" required>
+
+      <label>Select Course:</label>
+      <select id="course" required>
+        <option value="">-- Select --</option>
+        <option value="AI & ML">AI with ML</option>
+        <option value="Python Development">Python For Beginners</option>
+        <option value="Web Development">Web Development</option>
+        <option value="Salesforce CRM">Internet Of Things</option>
+        <option value="Salesforce CRM">Fundamentals Of Data Analytics</option>
+        <option value="Salesforce CRM">Robotics Automations</option>
+      </select>
+
+      
+      <label>Mode:</label>
+      <select id="mode">
+        <option value="online">Online</option>
+        <option value="offline">Offline</option>
+      </select>
+     
+
+      <button type="submit" id="submitBtn">Submit</button>
+    </form>
+
+    <div class="footer">© 2025 Incepicx EduTech Services</div>
+  </div>
+
+  <script>
+    const form = document.getElementById("enrollForm");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      try {
+        submitBtn.disabled = true;               // prevent double clicks
+        submitBtn.textContent = "Processing...";
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const course = document.getElementById("course").value.trim();
+        const mode = document.getElementById("mode").value.trim();
+
+
+        // Basic validation
+        if (!name || !email || !phone || !course) {
+          alert("⚠️ Please fill all fields before submitting.");
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit";
+          return;
+        }
+
+        // Optionally validate phone/email formats here
+
+        // Save data to localStorage so payment page or thank-you page can read it
+        const enrollment = { name, email, phone, course, timestamp: new Date().toISOString() };
+        localStorage.setItem("latestEnrollment", JSON.stringify(enrollment));
+
+        console.log("Enrollment saved:", enrollment);
+
+        // If you're using Django template tag for payment url, it must render server-side.
+        // This line assumes you're using Django templates and have a url named 'payment'.
+        // If testing as static HTML, replace with a real URL (e.g. 'payment.html').
+        const paymentUrl = "{% url 'payment' %}" || "payment.html";
+
+        // Redirect to payment page
+        window.location.href = paymentUrl;
+
+      } catch (err) {
+        console.error("Submit error:", err);
+        alert("An unexpected error occurred. Check console for details.");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit";
+      }
+    });
+  </script>
+
+</body>
+</html>

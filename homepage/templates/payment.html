@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Gateway - Incepicx EduTech</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e6f7ff, #ffffff);
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 380px;
+      margin: 60px auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      padding: 30px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #0078d7;
+      margin-bottom: 15px;
+    }
+
+    .qr-section {
+      margin-top: 20px;
+    }
+
+    .qr-section img {
+      width: 200px;
+      height: 200px;
+      border: 3px solid #0078d7;
+      border-radius: 10px;
+    }
+
+    .or {
+      margin: 15px 0;
+      font-weight: bold;
+      color: #555;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      width: 90%;
+      background-color: #0078d7;
+      color: white;
+      border: none;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Secure Payment</h2>
+    <p>Scan & pay instantly using any UPI app.</p>
+
+    <!-- ✅ QR Code Payment Section -->
+    <div class="qr-section">
+      <img src="{% static 'images/jagascanner.jpg' %}" alt="Qr code" style="width: 300px; height:223px;">
+      
+      <p><b>Scan this QR code to pay</b></p>
+    </div>
+
+    
+
+    <button onclick="confirmPayment()">Pay Now</button>
+
+    <div class="footer">Transactions are 100% secure and encrypted.</div>
+  </div>
+
+  <script>
+    function confirmPayment() {
+      alert("✅ Payment Successful! Your course has been enrolled.");
+      window.location.href = "{% url 'home' %}"; // Redirect to home or thank-you page
+    }
+  </script>
+
+</body>
+</html>

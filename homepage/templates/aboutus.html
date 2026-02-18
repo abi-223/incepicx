@@ -1,0 +1,216 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Incepicx</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        /* Header Section */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+        }
+
+        header .logo img {
+          position: absolute;
+          top: -2px;
+          left: -3px;
+          width: 130px; /* Adjust as needed */
+          height: auto;
+        }
+
+        header .header-links button {
+            margin-left: 10px;
+            padding: 10px;
+            background-color: #444;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        header .header-links button:hover {
+            background-color: #555;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #222;
+            padding: 10px 0;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: #ff6600;
+        }
+
+        /* Main Content Section */
+        .main-content {
+            padding: 20px;
+        }
+
+        .content-box {
+            background-color: white;
+            margin: 20px auto;
+            padding: 20px;
+            width: 300px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-box img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <img src="{% static 'images/logo.png' %}" alt="Innovate Learn Lead">
+        </div>
+        <div class="header-links">
+            <button id= "chatBtn"><a href="{% url 'letschat' %}">Letschat</a></button>
+            <button>View Account</button>
+            <button>Search</button>
+            <button>Settings</button>
+        </div>
+    </header>
+
+    <!-- Navigation Section -->
+    <nav>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'aboutus' %}">About Us</a></li>
+            <li><a href="{% url 'courses' %}">Our Course</a></li>
+            <li><a href="{% url 'registercourse' %}">Course Enrollment</a></li>
+            <li><a href="{% url 'newsroom' %}">Newsroom</a></li>
+            <!-- <li><a href="{% url 'trainedcolleges' %}">Trained Colleges</a></li> -->
+            <li><a href="{% url 'feedback' %}">Feedback & Review</a></li>
+            <li><a href="{% url 'studentdashboard' %}">Student Dashboard</a></li>
+        </ul>
+    </nav>
+
+    
+
+<!-- Why Choose Us Section -->
+    <section class="main-content">
+        <h2>CEO And Founder Of Incepicx</h2>
+        <img src="{% static 'images/jagapic.jpg' %}" alt="Founder"  style="width: 300px; height:223px;">
+        <p>> Master Of Computer Appilications,Bharathiar University,Coimbatore 635001.</p>
+        <p>> Bachelor Of Mathematics Krishna Arts and Science College,Krishnagiri 635001.</p>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="main-content">
+        <h2>Why Choose Incepicx?</h2>
+        <img src="{% static 'images/why.png' %}" alt="Founder"  style="width: 300px; height:223px;">
+        <p>At Incepicx, we provide expert-led training, hands-on learning, and industry-recognized certifications to help you stay ahead in the tech world. Our courses are designed to be practical, engaging, and aligned with the latest industry trends. With strong collaborations, flexible learning options, and career-focused mentorship, we ensure a seamless journey from learning to employment. Our experienced trainers and real-world projects equip you with the skills that matter. Choose us for a future-ready education and unlock endless career opportunities!.</p>
+    </section>
+
+     <!-- what we offer -->
+     <section class="main-content">
+      <h2>What We Offer</h2>
+      <img src="{% static 'images/what.jpeg' %}" alt="Founder"  style="width: 300px; height:223px;">
+      <p> At Incepicx, we offer a wide range of industry-focused courses, hands-on internships, and professional certifications to help you excel in your career. Our programs cover emerging technologies like AI, Data Science, Web Development, IoT, and more. With expert mentorship, real-world projects, and interactive learning, we ensure a practical and engaging experience. Whether you're a beginner or a professional, our tailored courses help you stay ahead in the tech-driven world. Upgrade your skills with us and achieve your career goals!</p>
+    </section>
+
+    <!-- our mission,vision & values -->
+    <section class="main-content">
+      <h2>Our Mission , Vision & Values</h2>
+      <img src="{% static 'images/miss.jpeg' %}" alt="Founder"  style="width: 300px; height:223px;">
+      <p> Our Mission:</p>
+        At Incepicx, our mission is to empower learners with cutting-edge technology education, bridging the gap between academics and industry needs. We strive to provide high-quality training, hands-on experience, and career-focused learning to shape future innovators and professionals.
+        
+      <p>Our Vision:</p>
+        We envision a world where education is accessible, industry-aligned, and innovation-driven. Our goal is to be a global leader in EdTech, fostering skill development, technological excellence, and career success through continuous learning and collaboration.</p>
+      <p>Our Values:</p>
+      <p>Innovation & Excellence – We empower learners with cutting-edge technology training, ensuring real-world expertise.
+      <p>Quality & Commitment – Our expert-led programs provide hands-on learning and industry-recognized certifications.</p>
+      <p>Growth & Success – We shape future professionals by bridging the gap between education and industry demands.</p>
+      </section>
+
+      <!-- join us on our journey -->
+    <section class="main-content">
+      <h2>Join Us On Our Journey</h2>
+      <img src="{% static 'images/join.jpeg' %}" alt="Founder"  style="width: 300px; height:223px;">
+      <p> Join us on our journey to transform education with innovation and expertise. We are committed to providing high-quality learning experiences and empowering future professionals. Stay connected with us for collaborations, growth, and endless opportunities.</p>
+      </section>
+
+      <!-- Reach Us Section -->
+  <section class="reach-us">
+    <h3>Reach Us</h3>
+    <ul>
+      <p><b>Email:</b> <a href="mailto:jm.techservices024@gmail.com">jm.techservices024@gmail.com</a></p>
+      <p><b>Phone:</b> <a href="tel:+919566576113">+91 9566576113</a></p>
+      <p><b>Location:</b> Kelamangalam, Hosur, Krishnagiri, Tamilnadu - 635 113. </p>
+    </ul>
+  </section>
+
+   
+      <!-- Footer Section -->
+  <footer>
+    <div class="social-links">
+        <a href="https://www.youtube.com/@JMtechservices" target="_blank"><img src="  {% static 'images/youtube-removebg-preview.png' %}" alt="youtube" style="width: 45px; height: auto;"></a>
+        <a href="https://www.instagram.com/jm_techservices_official" target="_blank"><img src="  {% static 'images/instagram-removebg-preview.png' %}" alt="instagram" style="width: 46px; height:46px;"></a>
+        <a href="https://www.linkedin.com/company/jm-techservices"  target="_blank"><img src="  {% static 'images/linkedin-removebg-preview.png' %}" alt="linkedin" style="width: 45px; height: auto;"></a>
+        <a href="https://whatsapp.com/channel/0029VaoeEiVLCoWyWWolG607" target="_blank"><img src="  {% static 'images/whatsapp-removebg-preview.png' %}" alt="whatsapp" style="width: 45px; height: auto;"></a>
+      </div>
+
+        
+    <div class="policy-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms and Conditions</a>
+      <p>©copyright : IncepicX JM EduTech Services (OPC) Pvt. Ltd.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Chat Button Interactivity
+    document.getElementById('chatBtn').addEventListener('click', function() {
+      alert('Chat feature coming soon!');
+    });
+  </script>
+
+</body>
+</html>

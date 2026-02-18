@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast AI Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .chat-container {
+            width: 350px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        .chat-header {
+            background: #007bff;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 18px;
+        }
+        .chat-box {
+            height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+        .message {
+            max-width: 75%;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .user-message {
+            align-self: flex-end;
+            background: #007bff;
+            color: white;
+        }
+        .bot-message {
+            align-self: flex-start;
+            background: #ddd;
+        }
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            background: #eee;
+        }
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+        .chat-input button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">💬 AI Chatbot</div>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Ask me anything..." onkeypress="handleKeyPress(event)">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    const chatBox = document.getElementById("chatBox");
+    const userInput = document.getElementById("userInput");
+
+    const botResponses = {
+        "hi": "Hello! How can I assist you today?",
+        "hello": "Hi there! How can I help?",
+        "how are you": "I'm just a bot, but I'm here to help!",
+        "what is your name": "I'm your AI Chatbot!",
+        "bye": "Goodbye! Have a great day!",
+        "What is Incepicx?":"Incepicx is a leading technology-driven company specializing in training, development, and innovation in fields like AI, Data Science, IoT, and Web Development.",
+        "What is your project about?":"It's a live AI chatbot integrated into the Incepicx JM EduTech website to help users with course details and queries instantly.",
+    };
+
+    function sendMessage() {
+        let message = userInput.value.trim().toLowerCase();
+        if (!message) return;
+        
+        appendMessage("You", message, "user-message");
+        userInput.value = "";
+        
+        setTimeout(() => {
+            let response = botResponses[message] || botResponses["default"];
+            appendMessage("Bot", response, "bot-message");
+        }, 200);  // Instant response after 200ms
+    }
+
+    function appendMessage(sender, text, className) {
+        let messageDiv = document.createElement("div");
+        messageDiv.classList.add("message", className);
+        messageDiv.textContent = text;
+        chatBox.appendChild(messageDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function handleKeyPress(event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    }
+</script>
+
+</body>
+</html>
